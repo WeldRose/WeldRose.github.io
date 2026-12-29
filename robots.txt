@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://olekdeja.github.io/weldrose/sitemap.xml
