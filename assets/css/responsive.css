@@ -153,7 +153,7 @@
   .lightbox-dialog { gap: 0; max-height: calc(100vh - 24px); }
   .lightbox-figure { gap: 12px; }
   .lightbox-media img { max-height: 58vh; }
-  .lightbox-media .lightbox-video { max-height: 58vh; }
+  .lightbox-media .lightbox-video { height: 58vh; max-height: 58vh; }
   .lightbox-btn { position: absolute; z-index: 5; width: 40px; height: 40px; }
   .lightbox-prev { left: 8px; top: 32%; }
   .lightbox-next { right: 8px; top: 32%; }

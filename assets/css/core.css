@@ -573,7 +573,7 @@ strong { font-weight: 700; }
 .lightbox-media::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at center, rgba(7, 9, 13, 0) 28%, rgba(7, 9, 13, 0.62) 100%); pointer-events: none; }
 .lightbox-media img { position: relative; z-index: 1; width: auto; max-width: 100%; max-height: min(68vh, 720px); object-fit: contain; }
 .lightbox-media img[hidden] { display: none; }
-.lightbox-media .lightbox-video { position: relative; z-index: 1; display: block; width: auto; max-width: 100%; max-height: min(68vh, 720px); border-radius: 10px; background: #000; }
+.lightbox-media .lightbox-video { position: relative; z-index: 1; display: block; width: auto; height: min(68vh, 720px); aspect-ratio: 9 / 16; max-width: 100%; max-height: min(68vh, 720px); border-radius: 10px; background: #000; }
 .lightbox-media .lightbox-video[hidden] { display: none; }
 .lightbox-media .lightbox-video:focus-visible { outline: 2px solid var(--ember-2); outline-offset: 3px; }
 .lightbox-caption { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: end; }
