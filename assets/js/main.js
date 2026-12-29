@@ -520,9 +520,9 @@
   const updateWorksCount = (visible, filter) => {
     if (!worksCount) return;
     if (filter === 'all') {
-      worksCount.textContent = `Wszystkie realizacje: ${visible} ${plural(visible, 'zdjęcie', 'zdjęcia', 'zdjęć')}`;
+      worksCount.textContent = `Wszystkie realizacje: ${visible} ${plural(visible, 'materiał', 'materiały', 'materiałów')}`;
     } else {
-      worksCount.textContent = `Widoczne: ${visible} z ${totalWorks} ${plural(totalWorks, 'zdjęcia', 'zdjęć', 'zdjęć')}`;
+      worksCount.textContent = `Widoczne: ${visible} z ${totalWorks} ${plural(totalWorks, 'materiał', 'materiały', 'materiałów')}`;
     }
   };
 
@@ -570,6 +570,7 @@
   const lightbox = $('#lightbox');
   if (lightbox && tiles.length) {
     const lbImg = $('#lightboxImg');
+    const lbVideo = $('#lightboxVideo');
     const lbMedia = $('.lightbox-media', lightbox);
     const lbTag = $('#lightboxTag');
     const lbTitle = $('#lightboxTitle');
@@ -584,17 +585,53 @@
     let lbCloseTimer = null;
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchOnVideo = false;
+
+    const setLightboxBackdrop = (src) => {
+      if (!lbMedia || !src) return;
+      try { lbMedia.style.setProperty('--lb-photo', `url("${new URL(src, document.baseURI).href}")`); } catch (err) { /* ignoruj */ }
+    };
+    const pauseLightboxVideo = () => {
+      if (!lbVideo) return;
+      try { if (!lbVideo.paused) lbVideo.pause(); } catch (err) { /* ignoruj */ }
+    };
+    const resetLightboxVideo = () => {
+      if (!lbVideo) return;
+      pauseLightboxVideo();
+      lbVideo.removeAttribute('src');
+      lbVideo.removeAttribute('poster');
+      lbVideo.removeAttribute('aria-label');
+      while (lbVideo.firstChild) lbVideo.removeChild(lbVideo.firstChild);
+      try { lbVideo.load(); } catch (err) { /* ignoruj */ }
+      lbVideo.hidden = true;
+    };
 
     const fillLightbox = () => {
       const tile = lbList[lbIndex];
       if (!tile) return;
-      const img = $('img', tile);
-      if (img) {
-        const src = img.getAttribute('src') || img.currentSrc;
-        lbImg.src = src;
-        lbImg.alt = img.getAttribute('alt') || '';
-        if (lbMedia && src) {
-          try { lbMedia.style.setProperty('--lb-photo', `url("${new URL(src, document.baseURI).href}")`); } catch (err) { /* ignoruj */ }
+      const isVideo = tile.dataset.media === 'video' && tile.dataset.video && lbVideo;
+      if (isVideo) {
+        if (lbImg) { lbImg.hidden = true; lbImg.removeAttribute('alt'); }
+        lbVideo.hidden = false;
+        pauseLightboxVideo();
+        lbVideo.poster = tile.dataset.poster || '';
+        lbVideo.setAttribute('aria-label', `${tile.dataset.title || 'Realizacja WeldRose'}, film`);
+        lbVideo.src = tile.dataset.video;
+        try { lbVideo.load(); } catch (err) { /* ignoruj */ }
+        setLightboxBackdrop(tile.dataset.poster || '');
+        try {
+          const playPromise = lbVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => { /* autoplay zablokowany, użytkownik może kliknąć play */ });
+        } catch (err) { /* ignoruj */ }
+      } else {
+        resetLightboxVideo();
+        const img = $('img', tile);
+        if (img && lbImg) {
+          const src = img.getAttribute('src') || img.currentSrc;
+          lbImg.hidden = false;
+          lbImg.src = src;
+          lbImg.alt = img.getAttribute('alt') || '';
+          setLightboxBackdrop(src);
         }
       }
       lbTag.textContent = tile.dataset.catLabel || '';
@@ -617,8 +654,8 @@
       lbIndex = Math.max(0, lbList.indexOf(tile));
       if (!lbList.length) return;
       lbLastFocus = trigger || tile;
-      fillLightbox();
       window.clearTimeout(lbCloseTimer);
+      fillLightbox();
       lightbox.hidden = false;
       lightboxOpen = true;
       syncScrollLock();
@@ -631,9 +668,13 @@
     const closeLightbox = () => {
       if (!lightboxOpen) return;
       lightboxOpen = false;
+      pauseLightboxVideo();
       lightbox.classList.remove('is-open');
       syncScrollLock();
-      lbCloseTimer = window.setTimeout(() => { lightbox.hidden = true; }, 360);
+      lbCloseTimer = window.setTimeout(() => {
+        resetLightboxVideo();
+        lightbox.hidden = true;
+      }, 360);
       if (lbLastFocus && typeof lbLastFocus.focus === 'function') lbLastFocus.focus({ preventScroll: true });
     };
 
@@ -647,10 +688,11 @@
     document.addEventListener('keydown', (event) => {
       if (!lightboxOpen) return;
       if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); return; }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); stepLightbox(-1); return; }
-      if (event.key === 'ArrowRight') { event.preventDefault(); stepLightbox(1); return; }
+      const onVideo = Boolean(lbVideo && (document.activeElement === lbVideo || lbVideo.contains(document.activeElement)));
+      if (event.key === 'ArrowLeft') { if (onVideo) return; event.preventDefault(); stepLightbox(-1); return; }
+      if (event.key === 'ArrowRight') { if (onVideo) return; event.preventDefault(); stepLightbox(1); return; }
       if (event.key === 'Tab' && lbDialog) {
-        const items = $$('a[href], button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])', lbDialog).filter((el) => el.offsetParent !== null);
+        const items = $$('a[href], button:not([disabled]):not([hidden]), video[controls]:not([hidden]), [tabindex]:not([tabindex="-1"])', lbDialog).filter((el) => el.offsetParent !== null);
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];
@@ -665,11 +707,13 @@
     if (lbDialog) {
       lbDialog.addEventListener('touchstart', (event) => {
         if (event.touches.length !== 1) return;
+        touchOnVideo = Boolean(lbVideo && lbVideo.contains(event.target));
+        if (touchOnVideo) return;
         touchStartX = event.touches[0].clientX;
         touchStartY = event.touches[0].clientY;
       }, { passive: true });
       lbDialog.addEventListener('touchend', (event) => {
-        if (!lightboxOpen || !event.changedTouches.length) return;
+        if (!lightboxOpen || touchOnVideo || !event.changedTouches.length) return;
         const dx = event.changedTouches[0].clientX - touchStartX;
         const dy = event.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) stepLightbox(dx < 0 ? 1 : -1);
@@ -677,7 +721,7 @@
     }
   }
 
-  /* ---------- 11. Formularz kontaktowy (mailto) ---------- */
+  /* ---------- 11. Formularz kontaktowy (nowa wiadomość w Gmailu) ---------- */
   const contactForm = $('#contactForm');
   if (contactForm) {
     const serviceNames = {
@@ -695,9 +739,11 @@
     const fieldMessage = $('#fMessage');
     const fieldConsent = $('#fConsent');
     const statusBox = $('#formStatus');
-    let lastMailto = '';
+    const GMAIL_TO = 'weldrose.matysiak@gmail.com';
+    let lastGmailUrl = '';
     let lastBody = '';
     let copyResetTimer = null;
+    const escapeAttr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     // Wstępny wybór usługi z adresu ?usluga=...
     try {
@@ -795,17 +841,23 @@
         'Wiadomość przygotowana w formularzu na stronie WeldRose.'
       ];
       lastBody = lines.join('\r\n');
-      lastMailto = `mailto:weldrose.matysiak@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastBody)}`;
+      lastGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(GMAIL_TO)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastBody)}`;
+
+      let gmailWindow = null;
+      try { gmailWindow = window.open(lastGmailUrl, '_blank'); } catch (err) { gmailWindow = null; }
+      if (gmailWindow) {
+        try { gmailWindow.opener = null; } catch (err) { /* ignoruj */ }
+      }
 
       if (statusBox) {
+        statusBox.classList.remove('is-error');
         statusBox.innerHTML =
-          '<strong>Gotowe! Otwieramy Twój program pocztowy.</strong>' +
-          '<span>Wiadomość jest już wpisana w oknie nowej wiadomości. Wystarczy, że klikniesz „Wyślij”. Jeśli program pocztowy się nie otworzył, użyj przycisku „Otwórz ponownie” albo skopiuj treść i wyślij ją ręcznie na adres <a href="mailto:weldrose.matysiak@gmail.com">weldrose.matysiak@gmail.com</a>. Strona nie zapisuje danych formularza na serwerze.</span>' +
-          `<div class="form-status__actions"><a class="btn btn-necessary btn-sm" href="${lastMailto}">Otwórz ponownie</a><button class="btn btn-necessary btn-sm" type="button" id="copyMessageBtn">Skopiuj treść wiadomości</button></div>`;
+          '<strong>Gotowe! Otwieramy Gmaila w nowej karcie.</strong>' +
+          '<span>Nowa wiadomość do WeldRose powinna otworzyć się w nowej karcie Gmaila. Do wysłania potrzebne jest konto Google: zaloguj się, sprawdź treść i kliknij „Wyślij”. Jeśli karta się nie otworzyła, użyj przycisku „Otwórz w Gmailu” albo skopiuj treść i wyślij ją ręcznie na adres <a href="mailto:weldrose.matysiak@gmail.com">weldrose.matysiak@gmail.com</a>. Strona nie zapisuje danych formularza na serwerze.</span>' +
+          `<div class="form-status__actions"><a class="btn btn-necessary btn-sm" id="openGmailBtn" href="${escapeAttr(lastGmailUrl)}" target="_blank" rel="noopener noreferrer">Otwórz w Gmailu</a><button class="btn btn-necessary btn-sm" type="button" id="copyMessageBtn">Skopiuj treść wiadomości</button></div>`;
         statusBox.hidden = false;
         statusBox.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
       }
-      window.location.href = lastMailto;
 
       const copyBtn = $('#copyMessageBtn');
       if (copyBtn) {
