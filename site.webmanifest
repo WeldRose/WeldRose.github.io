@@ -1,0 +1,25 @@
+{
+  "name": "WeldRose – usługi spawalnicze",
+  "short_name": "WeldRose",
+  "description": "Bramy i ogrodzenia, balustrady balkonowe, schody i zadaszenia, konstrukcje stalowe, ogrodzenia i furtki oraz indywidualne projekty. Michał Matysiak, Gródek 9, 26-720 Policzna.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060709",
+  "theme_color": "#0b0d11",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
