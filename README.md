@@ -15,7 +15,7 @@ Oficjalna strona firmy **WeldRose** (usługi spawalnicze, Michał Matysiak). Sta
 | `kontakt.html` | Dane kontaktowe, linki do map, formularz z walidacją otwierający nową wiadomość w Gmailu, FAQ |
 | `polityka-prywatnosci.html` | Polityka prywatności (RODO), data dokumentu: 30 grudnia 2026 r. |
 | `polityka-cookies.html` | Polityka cookies i pamięci lokalnej, data dokumentu: 30 grudnia 2026 r. |
-| `404.html` | Strona błędu 404 (ścieżki absolutne `/weldrose/`) |
+| `404.html` | Strona błędu 404 (ścieżki absolutne od katalogu głównego `/`) |
 | `assets/` | Style (`css/`), skrypty (`js/`), fonty (`fonts/`), zdjęcia i ikony (`img/`), filmy (`video/`) |
 | `robots.txt`, `site.webmanifest`, `.nojekyll` | Pliki techniczne i konfiguracyjne |
 
@@ -71,7 +71,7 @@ npx serve .
 python -m http.server 8080
 ```
 
-Strona używa ścieżek względnych, więc działa też z podkatalogu (jak GitHub Pages pod `/weldrose/`). Plik `404.html` celowo używa ścieżek absolutnych `/weldrose/`, żeby poprawnie działał dla błędnych adresów o dowolnej głębokości na GitHub Pages.
+Strona używa ścieżek względnych i działa lokalnie oraz pod adresem `https://weldrose.github.io/`. Plik `404.html` używa ścieżek absolutnych od katalogu głównego (`/`), dzięki czemu jego zasoby i linki działają dla błędnych adresów o dowolnej głębokości.
 
 ## Jak edytować treści
 
@@ -84,11 +84,11 @@ Strona używa ścieżek względnych, więc działa też z podkatalogu (jak GitHu
 
 ## Publikacja na GitHub Pages
 
-1. Repozytorium musi być publiczne (darmowy GitHub Pages).
-2. Wejdź w **Settings → Pages**.
-3. W sekcji **Build and deployment** wybierz **Source: Deploy from a branch**.
-4. Ustaw **Branch: `main`** oraz folder **`/ (root)`** i zapisz.
-5. Po chwili strona będzie dostępna pod adresem wynikającym z nazwy konta GitHub i nazwy repozytorium.
+1. Repozytorium organizacji WeldRose musi być publiczne, aby GitHub Pages pozostał bezpłatny.
+2. Repozytorium organizacji powinno mieć nazwę `WeldRose.github.io`.\r\n3. Wejdź w **Settings → Pages**.
+4. W sekcji **Build and deployment** wybierz **Source: Deploy from a branch**.
+5. Ustaw **Branch: `main`** oraz folder **`/ (root)`** i zapisz.
+6. Po chwili strona będzie dostępna pod adresem `https://weldrose.github.io/`.
 
 Plik `.nojekyll` wyłącza przetwarzanie przez Jekyll, a wszystkie ścieżki są statyczne. Po zmianach wystarczy wypchnąć commit do gałęzi `main`. Plik `404.html` jest automatycznie używany przez GitHub Pages dla nieistniejących adresów.
 
