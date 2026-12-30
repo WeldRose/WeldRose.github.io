@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://weldrose.github.io/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/hero-welder.webp</image:loc>
+      <image:title>WeldRose – usługi spawalnicze MIG/MAG i TIG</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/og-image.jpg</image:loc>
+      <image:title>WeldRose – bramy, ogrodzenia, balustrady, konstrukcje stalowe</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/ogrodzenia-i-bramy.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-ogrodzenie-z-furtka.webp</image:loc>
+      <image:title>Ogrodzenie z bramą i furtką WeldRose</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-skrzydla-bramy.webp</image:loc>
+      <image:title>Skrzydła bramy WeldRose</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/spawacz-kozienice.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/spawacz-zwolen.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/spawacz-pionki.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/spawacz-policzna.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/realizacje.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-balustrady-balkonowe.webp</image:loc>
+      <image:title>Balustrady balkonowe</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-balustrady-ciemne.webp</image:loc>
+      <image:title>Ciemne balustrady</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-skrzydla-bramy.webp</image:loc>
+      <image:title>Skrzydła bramy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-ogrodzenie-z-furtka.webp</image:loc>
+      <image:title>Brama z furtką</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://weldrose.github.io/assets/img/realizacja-balustrada-schody.webp</image:loc>
+      <image:title>Balustrada przy schodach</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/o-nas.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/kontakt.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/polityka-prywatnosci.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://weldrose.github.io/polityka-cookies.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
