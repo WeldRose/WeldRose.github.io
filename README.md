@@ -85,7 +85,8 @@ Strona używa ścieżek względnych i działa lokalnie oraz pod adresem `https:/
 ## Publikacja na GitHub Pages
 
 1. Repozytorium organizacji WeldRose musi być publiczne, aby GitHub Pages pozostał bezpłatny.
-2. Repozytorium organizacji powinno mieć nazwę `WeldRose.github.io`.\r\n3. Wejdź w **Settings → Pages**.
+2. Repozytorium organizacji powinno mieć nazwę `WeldRose.github.io`.
+3. Wejdź w **Settings → Pages**.
 4. W sekcji **Build and deployment** wybierz **Source: Deploy from a branch**.
 5. Ustaw **Branch: `main`** oraz folder **`/ (root)`** i zapisz.
 6. Po chwili strona będzie dostępna pod adresem `https://weldrose.github.io/`.
